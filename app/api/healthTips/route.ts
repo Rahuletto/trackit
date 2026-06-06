@@ -12,8 +12,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const decoded: any = jwt.verify(token, jwtSecret);
-    const userId = decoded.userId;
+    jwt.verify(token, jwtSecret);
 
     const { prompt } = await req.json();
     const tips = await getHealthTips(prompt);
@@ -22,7 +21,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: err }, { status: 401 });
   }
 }
-
 
 export async function GET(req: NextRequest) {
   const token = req.headers.get("authorization")?.split(" ")[1];

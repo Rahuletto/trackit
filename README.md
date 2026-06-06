@@ -11,3 +11,15 @@ TrackIt is a web-based app where users can log their daily habits such as meals,
 - ShadcnUI
 
 ![alt text](image.png)
+
+### Development
+
+```bash
+bun install
+bun run lint          # oxlint
+bun run lint:fix      # oxlint --fix
+bun run format        # oxfmt
+bun run format:check  # oxfmt --check
+```
+
+The previous Next.js lint command is still available as `bun run lint:next`.
